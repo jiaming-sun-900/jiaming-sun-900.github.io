@@ -28,18 +28,19 @@
 
   label();
 
+  // A choice lasts until the page is refreshed. It is not stored on purpose.
+  var chosen = false;
   button.addEventListener('click', function () {
-    var dark = root.dataset.theme !== 'dark';
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-    apply(dark);
+    chosen = true;
+    apply(root.dataset.theme !== 'dark');
   });
 
-  // Follow the OS until the visitor makes an explicit choice. Night still wins,
+  // Follow the OS until the visitor makes a choice. Night still wins,
   // worked out afresh by the head script's function, not remembered from load.
   // Safari before 14 has only the older addListener.
   var system = matchMedia('(prefers-color-scheme: dark)');
   function follow(e) {
-    try { if (localStorage.getItem('theme')) return; } catch (err) {}
+    if (chosen) return;
     apply(e.matches || window.isNight());
   }
   if (system.addEventListener) system.addEventListener('change', follow);

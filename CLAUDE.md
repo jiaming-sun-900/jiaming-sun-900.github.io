@@ -207,8 +207,7 @@ pinned to the viewport edge.
 
 There is exactly **one** `<meta name="theme-color">`, and both scripts keep it in
 step with the page. Do not split it into a pair keyed to `prefers-color-scheme`:
-the theme comes from three sources, a saved choice, then the hour, then the
-system, so a media-keyed meta leaves the browser chrome ivory while the page is
+the theme comes from the hour, the system, and a click, so a media-keyed meta leaves the browser chrome ivory while the page is
 ink. That shipped once.
 
 A single icon button at the **top right of the content column**, vertically
@@ -225,30 +224,17 @@ trade places together. They necessarily meet at one shared value halfway
 through, where the text is briefly invisible; the easing crosses that midpoint
 quickly, which is why it is not `linear`.
 
-- Honors `prefers-color-scheme` on first visit; remembers an explicit choice in
-  `localStorage` under the key `theme`.
+- Dark at night where the visitor is, or when the system asks for dark.
 - The initial theme is set by an inline `<head>` script before first paint, to
   avoid a flash of the wrong theme. The external `script.js` only handles clicks.
 - Honors `prefers-reduced-motion`.
 
-**A saved choice is permanent, and that is correct.** It is the first test in the
-head script, so once it exists the solar calculation and the system setting are
-never consulted again. This looks like a bug from the inside: open the page at
-eight in the morning, after an evening of clicking the toggle, and it is still
-ink. It was almost fixed by storing the choice together with the day or night it
-was made in and discarding it when that changed. Do not do this.
-
-The reason is who actually hits it. The readers of this page click a link once:
-they have no saved value, so the sun logic runs in full every time, which is the
-only moment it was ever for. The only people who accumulate a saved choice are
-whoever built the page and a returning visitor who deliberately reached for the
-toggle, and for that visitor honoring the click is the whole point. Expiring it
-would answer a plain instruction with "that was only a suggestion", and
-"I set this to dark, why did it change" is a worse feeling than a missed
-surprise, because one breaks an action and the other only withholds a flourish.
-What looks like a broken feature here is a side effect of building the thing.
-To watch the automatic behavior, clear `localStorage` or open a private window;
-do not change the page.
+**A click lasts until the page is refreshed, and nothing is stored.** Every load
+asks the sun and the system again. Until December 2026 the choice was kept in
+`localStorage` forever, and this file argued for it; Jiaming decided otherwise,
+because following the sun is the point of the page and one click used to switch
+it off for good. Do not bring the saved choice back. His other sites on the same
+domain may still write the key `theme`; this one neither reads nor writes it.
 
 Two richer transitions were built and rejected. Do not reintroduce either:
 

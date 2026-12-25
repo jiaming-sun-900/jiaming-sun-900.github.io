@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jiaming Sun</title>
 <!-- One theme-color, not a pair keyed to prefers-color-scheme. The page picks
-     its theme from three sources (a saved choice, the hour, then the system), so
+     its theme from the hour and the system, and a click can change it, so
      a media-keyed meta would leave the browser chrome ivory while the page was
      ink. The scripts keep this one in step. -->
 <meta name="theme-color" content="#f0eee6">
@@ -62,8 +62,9 @@
 <script>
   /* Pick the opening theme before first paint, so there is no flash.
 
-     Order: an explicit choice the visitor made before, otherwise dark if either
-     the operating system asks for it or it is currently night where they are.
+     Dark if either the operating system asks for it or it is currently night
+     where they are. Asked again on every load: a click on the toggle lasts until
+     the page is refreshed and is never stored.
 
      Night is worked out from the local clock and the sun's declination for
      today's date, with latitude assumed to be 40 degrees. Unlike fixed hours it
@@ -102,13 +103,8 @@
   (function () {
     var root = document.documentElement;
 
-    var saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (e) {}
-
-    var dark = saved
-      ? saved === 'dark'
-      : window.isNight() ||
-        matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = window.isNight() ||
+      matchMedia('(prefers-color-scheme: dark)').matches;
 
     if (dark) {
       root.dataset.theme = 'dark';
