@@ -324,9 +324,27 @@ version for dark mode and do not scale with the type.
 
 Leave `TODO:` comments where content is pending instead of inventing filler.
 
+## Case Pages
+
+`work/<name>/index.html` tells how one project was designed, for people who ask
+for a portfolio (design internships do). The first is `/work/slmcs/`, added in
+December 2026. The project itself runs elsewhere: `/slmcs-preview/` is a separate
+repository holding the built school website, and its source is private, which is
+why that entry has no repository mark on the home page.
+
+- Same tokens, type, column, and copy rules as the home page; styles live in the
+  "Case page" block of `styles.css`.
+- **Screenshots are allowed here and only here.** Bare, no frame or shadow, two
+  to a row, each opening full size in a new tab.
+- **The title stays on one line on a desktop.** A wrapped title was rejected on
+  sight, so the theme toggle sits on the line above, beside the way back.
+- Order: what it is, before and after, the problem, the decisions with what was
+  tried, what is not done, who did what. Say plainly what has not been tested.
+
 ## Files
 
-- `index.html`: the entire site.
+- `index.html`: the home page.
+- `work/`: case pages, one folder each. See Case Pages.
 - `styles.css`: all styling. No inline `<style>` blocks.
 - `script.js`: theme toggle only.
 

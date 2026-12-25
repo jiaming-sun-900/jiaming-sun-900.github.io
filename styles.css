@@ -280,6 +280,32 @@ h3 {
 [data-theme="dark"] .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: block; }
 
+/* --- Case page --------------------------------------------------------------
+
+   /work/slmcs/ tells how one project was designed, so it is the one place on the site
+   that shows screenshots. They sit bare on the ground: no frame, no shadow, no
+   rounded corner. Each opens full size in a new tab, since two to a row is too
+   small to read. A raster needs no dark version here because it is a picture of
+   another site, not part of this one. */
+
+.case p { margin: 0; }
+.case .lede + .lede { margin-top: 1em; }
+.back { font-style: italic; }
+/* The toggle shares the line with the way back, not with the title, so the
+   school's name has the whole column and stays on one line. 54px is the largest
+   size that fits it in 860px; below that the size follows the window. */
+.case .intro-top { margin-bottom: 4px; }
+.case h1 { font-size: min(3.375rem, 5.8vw); margin-bottom: 34px; }
+
+figure { margin: 2.3em 0 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.case .entries .pair { margin-top: 1.3em; }
+.pair a { display: block; }
+.pair a:focus-visible { border-radius: 0; }
+.pair img { display: block; width: 100%; height: auto; }
+figcaption { grid-column: 1 / -1; font-style: italic; }
+.case .entries > li + li { margin-top: 3.4em; }
+
 /* --- Theme transition ------------------------------------------------------
 
    Ink and ground trade places on the same curve. They necessarily meet at one
@@ -359,6 +385,12 @@ h3 {
   .contact { gap: 28px; }
   section { margin-top: 3.5rem; }
   footer { margin-top: 3.5rem; }
+  /* Two to a row is a thumbnail on a phone. The whole-page pair stays side by
+     side, because comparing the two lengths is what it is for. */
+  .pair:not(.whole) { grid-template-columns: 1fr; }
+  .pair { gap: 12px; }
+  /* On a phone the name takes two even lines: St. Louis Modern / Chinese School. */
+  .case h1 { font-size: clamp(1.75rem, 9.4vw, 2.25rem); text-wrap: balance; margin-bottom: 26px; }
 }
 
 /* --- The narrowest band -----------------------------------------------------

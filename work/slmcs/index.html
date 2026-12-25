@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A New Website for St. Louis Modern Chinese School | Jiaming Sun</title>
+<!-- One theme-color, not a pair keyed to prefers-color-scheme. The page picks
+     its theme from three sources (a saved choice, the hour, then the system), so
+     a media-keyed meta would leave the browser chrome ivory while the page was
+     ink. The scripts keep this one in step. -->
+<meta name="theme-color" content="#f0eee6">
+<meta name="description" content="How I redesigned a bilingual website for a Chinese school with 76 classes: the home page, the class list, and switching languages.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jiaming-sun-900.github.io/work/slmcs/">
+<meta property="og:url" content="https://jiaming-sun-900.github.io/work/slmcs/">
+<meta property="og:title" content="A New Website for St. Louis Modern Chinese School">
+<meta property="og:description" content="How I redesigned a bilingual website for a Chinese school with 76 classes: the home page, the class list, and switching languages.">
+<meta property="og:image" content="https://jiaming-sun-900.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jiaming Sun, set in Newsreader on warm ivory, above the line: I build software and web products, and I care most about the interactions people actually touch.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The favicon is the page itself in miniature: ink on the same warm ivory,
+     set in a serif. Inline SVG rather than a .ico file, so there is no binary
+     in the repository and nothing to regenerate if the palette changes. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23f0eee6'/%3E%3Ctext%20x='16'%20y='24'%20font-family='Georgia,%20Times%20New%20Roman,serif'%20font-size='23'%20font-weight='600'%20text-anchor='middle'%20fill='%231f1e1d'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<script>
+  /* Pick the opening theme before first paint, so there is no flash.
+
+     Order: an explicit choice the visitor made before, otherwise dark if either
+     the operating system asks for it or it is currently night where they are.
+
+     Night is worked out from the local clock and the sun's declination for
+     today's date, with latitude assumed to be 40 degrees. Unlike fixed hours it
+     moves with the seasons.
+
+     The hour angle is measured from solar noon, which is 12:00 only on standard
+     time: through the eight months of daylight saving the clock runs an hour
+     ahead of the sun, and the page turned dark an hour before sunset. The
+     offset is read off the clock itself, by comparing today against the wider
+     of January's and July's, so it needs no table of rules and no hemisphere.
+
+     What is left is longitude within the timezone, at most half an hour. Real
+     sunrise and sunset would need the visitor's coordinates, which means a
+     location permission prompt: too much to ask of a page like this one. */
+  /* A function rather than a flag, so script.js can ask again later: a tab left
+     open across sunset would otherwise keep the answer from page load. */
+  window.isNight = function () {
+    var now = new Date();
+    var day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    var rad = Math.PI / 180;
+    var declination = 23.45 * Math.sin(rad * 360 * (284 + day) / 365);
+    var ratio = -Math.tan(40 * rad) * Math.tan(declination * rad);
+    var halfDay = ratio <= -1 ? 12 : ratio >= 1 ? 0 : Math.acos(ratio) / rad / 15;
+
+    // Standard time is the larger offset of the two solstice months, in either
+    // hemisphere; the difference from today's is 1 while the clocks are forward.
+    var year = now.getFullYear();
+    var standard = Math.max(new Date(year, 0, 1).getTimezoneOffset(),
+                            new Date(year, 6, 1).getTimezoneOffset());
+    var saving = (standard - now.getTimezoneOffset()) / 60;
+    var hour = now.getHours() + now.getMinutes() / 60 - saving;
+
+    return hour < 12 - halfDay || hour >= 12 + halfDay;
+  };
+
+  (function () {
+    var root = document.documentElement;
+
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+
+    var dark = saved
+      ? saved === 'dark'
+      : window.isNight() ||
+        matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (dark) {
+      root.dataset.theme = 'dark';
+      document.querySelector('meta[name="theme-color"]').content = '#1f1e1d';
+    }
+  })();
+</script>
+</head>
+<body>
+
+<main class="case">
+
+  <header class="intro" id="top">
+    <div class="intro-top">
+      <p class="back"><a href="../../">Jiaming Sun</a></p>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"/>
+          <g class="rays">
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <h1>St.&nbsp;Louis Modern Chinese&nbsp;School</h1>
+    <p class="lede">
+      A new bilingual website for a nonprofit Chinese school with 76 classes
+      in spring 2027. I volunteer on it, designing the site and building the front
+      end in React.
+    </p>
+    <p class="lede">
+      It is still in progress. The home page, the classes page, and the contact
+      page are ready to try in the
+      <a href="https://jiaming-sun-900.github.io/slmcs-preview/" target="_blank" rel="noopener noreferrer">preview</a>;
+      the official site is still
+      <a href="https://slmcs.org" target="_blank" rel="noopener noreferrer">slmcs.org</a>.
+    </p>
+  </header>
+
+  <figure class="pair whole">
+    <a href="img/page-before.webp" target="_blank" rel="noopener noreferrer"><img src="img/page-before.webp" width="1000" height="2594" alt="The current home page of slmcs.org, a long page with many lists of links"></a>
+    <a href="img/page-after.webp" target="_blank" rel="noopener noreferrer"><img src="img/page-after.webp" width="1000" height="1173" alt="The new home page, less than half as long"></a>
+    <figcaption>The whole home page, before and after, at the same scale.</figcaption>
+  </figure>
+
+  <section>
+    <h2>The problem</h2>
+    <p>
+      Parents come to a school website to get something done: register a child,
+      find a class, check a date. The old home page put everything in one
+      place. It was about four screens long, with news going back to 2021 and a
+      list of 34 class times that did not say which classes they were for.
+    </p>
+  </section>
+
+  <section>
+    <h2>Three decisions</h2>
+    <ul class="entries">
+      <li>
+        <h3>Tasks on the left, news on the right</h3>
+        <p>
+          The first screen took four tries. The first one looked clean but gave
+          parents nothing to do. The second had news, contacts, and a campus
+          tour all at once, and it was too much. The third went too far the
+          other way. Then the project lead asked for photos and news to come
+          first, and my teammate Zoe pointed out that people come here to get
+          things done. The fourth has room for both: the four most common tasks
+          on the left, and the latest news on the right.
+        </p>
+        <figure class="pair">
+          <a href="img/home-1.webp" target="_blank" rel="noopener noreferrer"><img src="img/home-1.webp" width="1600" height="1000" alt="First version: an introduction and a box about visiting the school" loading="lazy"></a>
+          <a href="img/home-2.webp" target="_blank" rel="noopener noreferrer"><img src="img/home-2.webp" width="1600" height="1000" alt="Second version: introduction, news, contacts and a campus tour together" loading="lazy"></a>
+          <a href="img/home-3.webp" target="_blank" rel="noopener noreferrer"><img src="img/home-3.webp" width="1600" height="1000" alt="Third version: a centered introduction with two buttons" loading="lazy"></a>
+          <a href="img/home-4.webp" target="_blank" rel="noopener noreferrer"><img src="img/home-4.webp" width="1600" height="1000" alt="Fourth version: introduction and four task buttons on the left, news on the right" loading="lazy"></a>
+          <figcaption>The four versions, in order.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>Classes by subject, with real times</h3>
+        <p>
+          On the old class list, a time was written as Sun(7), and parents had
+          to look up session 7 in a separate table. Now every class shows its
+          day and time. I also sorted all 76 classes again, because the old
+          groups did not match what was in them: fencing and math were under
+          Art and Culture. There are six subjects now, and each one has a large
+          Chinese character that works like an icon, even for parents who do
+          not read Chinese.
+        </p>
+        <figure class="pair">
+          <a href="img/classes-before.webp" target="_blank" rel="noopener noreferrer"><img src="img/classes-before.webp" width="1600" height="1000" alt="The old class list, a table with session numbers" loading="lazy"></a>
+          <a href="img/classes-after.webp" target="_blank" rel="noopener noreferrer"><img src="img/classes-after.webp" width="1600" height="1000" alt="The new classes page, with six subjects, search and filters" loading="lazy"></a>
+          <figcaption>The class list, before and after.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>Nothing moves when the language changes</h3>
+        <p>
+          The old site wrote English and Chinese next to each other. The new one
+          shows one language at a time, with a button to switch. At first,
+          switching pushed some buttons as far as 160 pixels to the side. Now
+          every piece of text keeps enough room for the longer language, so the
+          words change and everything else stays where it was.
+        </p>
+        <figure class="pair">
+          <a href="img/home-4.webp" target="_blank" rel="noopener noreferrer"><img src="img/home-4.webp" width="1600" height="1000" alt="The home page in English" loading="lazy"></a>
+          <a href="img/home-chinese.webp" target="_blank" rel="noopener noreferrer"><img src="img/home-chinese.webp" width="1600" height="1000" alt="The home page in Chinese, with every button in the same place" loading="lazy"></a>
+          <figcaption>The same page in both languages.</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What is not done</h2>
+    <p>
+      No parent has tested this design yet, and the school has not signed off on
+      it. Registration, the page parents need most, still has to be designed.
+      Next I want to watch a few parents look for a class and register a child.
+      In a class project this fall, a
+      <a href="https://jiaming-sun-900.github.io/nursery-school-redesign/" target="_blank" rel="noopener noreferrer">nursery school website</a>,
+      our first version failed that kind of test, and we only knew how to fix it
+      because we saw where people got lost.
+    </p>
+  </section>
+
+  <section>
+    <h2>Who did what</h2>
+    <p>
+      I made the design decisions, and Claude Code wrote most of the front-end
+      code. Zoe Wang gives feedback on the design and works on the database and
+      back end. The school's website team leads the project.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <p class="colophon"><a href="../../">Jiaming Sun</a><br>Last updated December 2026</p>
+    <a class="to-top" href="#top" aria-label="Back to the top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+
+<script src="../../script.js"></script>
+</body>
+</html>
